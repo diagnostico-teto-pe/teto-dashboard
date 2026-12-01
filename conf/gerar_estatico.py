@@ -18,7 +18,8 @@ NI = "Não informado"
 
 MODELO = r"""<!doctype html>
 <html lang="pt-BR" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Matriz de Expansão – TETO em Pernambuco</title><meta name="theme-color" content="#0092DD">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard Comunidades – TETO em Pernambuco</title><meta name="theme-color" content="#0092DD">
+<link rel="icon" type="image/png" href="./logo-teto.png"><link rel="shortcut icon" type="image/png" href="./logo-teto.png"><link rel="apple-touch-icon" href="./logo-teto.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -44,7 +45,7 @@ th{position:sticky;top:0;background:var(--card);color:var(--ac);font-size:.8rem;
 .bd{display:inline-block;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:6px 14px;margin:8px 0;font-weight:500;color:var(--ac)}
 small,footer{color:var(--mut)}footer{padding:8px 5vw 24px;font-size:.85rem}#det{margin:10px 0;min-height:24px}
 </style></style></head><body>
-<header>__LOGOHTML__<div><h1>Matriz de Expansão</h1><small>TETO em Pernambuco · Mapeamento de comunidades · dados de __GERADO__</small></div></header><main>
+<header>__LOGOHTML__<div><h1>Dashboard Comunidades</h1><small>TETO em Pernambuco · Dados e Diagnóstico · Mapeamento de comunidades</small></div></header><main>
 <div id="f"></div><small id="nota"></small><div id="kpi" class="g"></div>
 <nav><button data-t="viz" class="on">📊 Visão geral</button><button data-t="mapa">🗺️ Mapa</button><button data-t="tab">📋 Tabela</button><button data-t="pend">⚠️ Pendências</button></nav>
 <section id="viz"><div class="g2"><div class="p"><select id="selmun"></select><div id="c1" class="ch"></div></div><div class="p"><div id="c2" class="ch"></div></div>
@@ -53,7 +54,7 @@ small,footer{color:var(--mut)}footer{padding:8px 5vw 24px;font-size:.85rem}#det{
 <div id="sem" class="bd"></div><div id="gm"></div><div id="om"></div><div id="leg"></div><div id="det">Clique em um ponto do mapa para ver os detalhes.</div></section>
 <section id="tab" style="display:none"><div class="t" id="tb"></div></section>
 <section id="pend" style="display:none"><small>Itens a corrigir na base (aba PENDENCIAS da planilha).</small><div class="t" id="pd"></div></section>
-</main><footer>Dados atualizados em __GERADO__. Só aparecem no mapa as comunidades com coordenadas.</footer>
+</main><footer>Dados atualizados em __GERADO__. Desenvolvido por <a href="https://www.linkedin.com/in/carolaraujodev/" target="_blank" rel="noopener noreferrer">Caroline Araujo</a>.</footer>
 <script>
 const D=__DATA__,P=__PEND__,KEY="__CHAVE__",NI="Não informado",$=i=>document.getElementById(i),
 F=[["mun","Município"],["status","Status padronizado"],["cat","Categoria"],["lid","Liderança"],["mv","Origem MV"],["fund","Situação fundiária"],["risco","Risco ambiental"],["dem","Demanda construtiva"]],
@@ -80,10 +81,12 @@ $("selmun").onchange=e=>setMun(e.target.value);
 if(KEY){window.gok=()=>{pronto=true;draw()};const s=document.createElement("script");
  s.src=`https://maps.googleapis.com/maps/api/js?key=${KEY}&callback=gok`;s.async=true;document.head.append(s)}
 function draw(){
- const r=D.filter(d=>F.every(([k])=>!sel[k]||d[k]===sel[k])),id=r.filter(d=>d.idade!=null);
+ const r=D.filter(d=>F.every(([k])=>!sel[k]||d[k]===sel[k])),id=r.filter(d=>d.idade!=null),
+ iv=id.map(d=>d.idade).sort((a,b)=>a-b),mid=Math.floor(iv.length/2),
+ med=iv.length?(iv.length%2?iv[mid]:((iv[mid-1]+iv[mid])/2)).toFixed(1):"—";
  $("kpi").innerHTML=[["Comunidades",r.length],["Famílias mapeadas",r.reduce((s,d)=>s+(d.fam||0),0).toLocaleString("pt-BR")],
  ["Com enquete aplicada",r.length?Math.round(100*r.filter(d=>d.enq).length/r.length)+"%":"—"],
- ["Idade média (anos)",id.length?(id.reduce((s,d)=>s+d.idade,0)/id.length).toFixed(1):"—"]].map(([t,v])=>`<div class="c"><small>${t}</small><b>${v}</b></div>`).join("");
+ ["Idade mediana (anos)",med]].map(([t,v])=>`<div class="c"><small>${t}</small><b>${v}</b></div>`).join("");
  const L={paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",font:{family:"Roboto,Arial,sans-serif",color:getComputedStyle(document.body).color},margin:{t:40,l:50,r:10,b:40}};
  if(aba==="viz"){
   const rm=D.filter(d=>F.every(([k])=>k==="mun"||!sel[k]||d[k]===sel[k])),m=cnt(rm,"mun").sort((a,b)=>b[1]-a[1]),C={responsive:true,displayModeBar:false},lay=(t,o)=>({...L,title:{text:t.toUpperCase(),x:0,font:{family:"Montserrat,Arial,sans-serif",size:12}},...o}),

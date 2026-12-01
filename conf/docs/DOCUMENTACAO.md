@@ -44,7 +44,7 @@ Só 17 de 62 têm coordenadas; `N_FAMILIAS` 10; `ANO_FORMACAO` 9; `SITUACAO_FUND
 ## 5. Estrutura do `index.html` gerado
 - Dados embutidos como JSON (`const D=...`, pendências em `P`). **Sem telefone nem representante** (a página é pública).
 - Filtros (`F` no JS): município, status, categoria, liderança, origem MV, situação fundiária, risco ambiental, demanda construtiva. Filtro com só "Não informado" é ocultado.
-- Indicadores: comunidades, famílias (soma), % enquete, idade média.
+- Indicadores: comunidades, famílias (soma), % enquete, idade mediana.
 - Abas: Visão geral, Mapa, Tabela, Pendências. A função `draw()` renderiza só a aba ativa.
 - Gráficos (Plotly 2.35.2 via CDN): comunidades por município (seletor com a contagem por cidade e clique na barra filtram o painel inteiro; a aba Mapa mostra "Município: N comunidades · M no mapa"); status (rosca); liderança por status (barras empilhadas); seletor com enquete por status, visitas por ano e completude dos dados.
 - Mapa: com `--chave`, Google Maps JS API (marcadores `google.maps.Marker`, enquadramento por `fitBounds`); sem chave, Plotly `scattermapbox` com OpenStreetMap, com centro e zoom calculados pelos pontos.
