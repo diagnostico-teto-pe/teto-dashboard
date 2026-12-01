@@ -6,7 +6,7 @@
 
 Painel interativo das comunidades mapeadas pela equipe de Diagnóstico do TETO em Pernambuco: filtros por município, status, liderança e outros critérios, mapa, indicadores e gráficos.
 
-**Painel no ar:** https://carolaraujo.github.io/teto-dashboard/
+**Painel no ar:** [https://carolaraujo.github.io/teto-dashboard/](https://diagnostico-teto-pe.github.io/teto-dashboard/)
 
 **Conteúdo deste README**
 1. Como atualizar o painel (passo a passo, para quem vai enviar uma planilha nova)
