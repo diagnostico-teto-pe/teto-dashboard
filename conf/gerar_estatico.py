@@ -28,8 +28,8 @@ MODELO = r"""<!doctype html>
 @media(prefers-color-scheme:dark){:root{--bg:#14202a;--fg:#e8eef2;--card:#1d2b36;--bd:#2c3e4b;--ac:#3DB4F0;--mut:#9fb0bb}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 Roboto,"Segoe UI",Arial,sans-serif}
 h1,.c b,th,nav button{font-family:Montserrat,"Segoe UI",Arial,sans-serif}
-header{display:flex;align-items:center;gap:18px;background:var(--card);border-bottom:5px solid #0092DD;padding:14px 5vw}
-.logo{height:84px;width:84px;display:block;margin-right:6px}header h1{margin:0;font-size:1.35rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--ac)}
+header{display:grid;grid-template-columns:84px minmax(0,1fr) 84px;align-items:center;gap:18px;background:var(--card);border-bottom:5px solid #0092DD;padding:14px 5vw;text-align:center}
+header:after{content:""}.logo{height:84px;width:84px;display:block}header h1{margin:0;font-size:1.35rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--ac)}
 header small{color:var(--mut)}main{max-width:1400px;margin:auto;padding:16px 5vw}#f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 select,button{font:inherit;padding:7px 12px;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:8px;cursor:pointer}
 select:focus,button:focus-visible{outline:2px solid var(--ac)}
@@ -38,7 +38,7 @@ nav button.on{background:#0092DD;color:#fff;border-color:#0092DD}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
 .c,.p{background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 1px 3px #0001}.c{padding:12px 16px;border-left:5px solid #0092DD}
 .c small{display:block;color:var(--mut)}.c b{font-size:1.8rem;color:var(--ac)}.p{padding:8px 10px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:850px){.g2{grid-template-columns:1fr}header{flex-wrap:wrap}}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:850px){.g2{grid-template-columns:1fr}header{grid-template-columns:1fr;justify-items:center}header:after{display:none}}
 .ch{height:360px}#gm,#om{height:600px;border-radius:12px;overflow:hidden}.t{overflow-x:auto}
 table{border-collapse:collapse;width:100%}td,th{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:left;font-size:.9rem}
 th{position:sticky;top:0;background:var(--card);color:var(--ac);font-size:.8rem;text-transform:uppercase}tr:nth-child(even) td{background:#0092dd0d}a{color:var(--ac)}
