@@ -1,4 +1,4 @@
-# Dashboard Matriz de Expansão – TETO Pernambuco
+# Dashboard Matriz de Expansão – TETO em Pernambuco
 
 Documento de referência para pessoas e IAs generativas entenderem, corrigirem e evoluírem o projeto.
 Leia tudo antes de alterar código.
@@ -82,3 +82,14 @@ Streamlit Community Cloud, `app/app.py`, branch `master`. Funciona com upload da
 
 ## 11. Privacidade
 O repositório é público: não versionar a planilha, telefones, nomes de representantes nem chaves sem restrição. O `index.html` contém nomes de comunidades, municípios, coordenadas, número de famílias e status.
+
+## 12. Identidade visual (Manual da Marca TETO | TECHO)
+O painel segue o Manual da Marca (PDF da equipe). Ao mexer no visual, respeite:
+- **Nome:** "TETO" sempre em maiúsculas e sempre "TETO em [sede]" (por exemplo, "TETO em Pernambuco"), nunca "TETO Pernambuco". No Brasil o logotipo é "TETO | TECHO".
+- **Cores principais (devem predominar):** Azul TECHO `#0092DD`, branco `#FFFFFF`, cinza `#868686`, cinza escuro `#333333`.
+- **Cores complementares (apenas apoio, não predominar):** `#D78E01`, `#EA6D4F`, `#231837`; tons claros `#CCE0E3`, `#E3EFE4`, `#E6F3F3`, `#C9E2C9`.
+- **Uso nos gráficos:** status = Já trabalhamos `#0092DD`, Já visitamos `#D78E01`, Não visitamos `#868686`, Não informado `#CCE0E3`; liderança/enquete "Sim" = `#0092DD`, liderança "Não" = `#EA6D4F`, enquete "Não" = `#868686`; barras simples `#0092DD`, destaque de seleção azul e demais `#CCE0E3`; completude: abaixo de 30% `#EA6D4F`, até 70% `#D78E01`, acima `#0092DD`. Paleta de categorias: constante `PAL` no JS.
+- **Tipografia:** a institucional é Novecento Wide (títulos) e Vista Sans (texto). Em plataformas web/Google o manual manda substituir por **Montserrat (em maiúsculas)** e **Roboto**, carregadas pelo Google Fonts no `<head>`.
+- **Logotipo:** usar o arquivo oficial sem alterar cores nem proporção, sem contorno ou sombra, com margens e contraste legíveis, e nunca como parte de outro logotipo. `logo-teto.png` é o original (README); `logo-teto-web.jpg` é a redução de 256 px embutida no `index.html` (precisa estar ao lado do `gerar_estatico.py`).
+- **Fotografias:** o painel não usa fotos. O manual exige permissão expressa da pessoa retratada e cuidado com dignidade e privacidade. As fotos do PDF do manual não devem ser reutilizadas sem autorização da equipe de comunicação.
+

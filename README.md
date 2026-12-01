@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="logo-teto.png" alt="TETO Pernambuco" width="160">
+  <img src="logo-teto.png" alt="TETO em Pernambuco" width="160">
 </p>
 
-# Dashboard Matriz de Expansão – TETO Pernambuco
+# Dashboard Matriz de Expansão – TETO em Pernambuco
 
-Painel interativo das comunidades mapeadas pela equipe de Diagnóstico da TETO Pernambuco: filtros por município, status, liderança e outros critérios, mapa, indicadores e gráficos.
+Painel interativo das comunidades mapeadas pela equipe de Diagnóstico do TETO em Pernambuco: filtros por município, status, liderança e outros critérios, mapa, indicadores e gráficos.
 
 **Painel no ar:** https://carolaraujo.github.io/teto-dashboard/
 
@@ -26,7 +26,7 @@ A atualização é feita por **pull request**: você envia a planilha nova para 
 ### Parte 1 – Ter acesso ao Drive da equipe
 1. A planilha da Matriz de Expansão fica na pasta do Drive da equipe:
    https://drive.google.com/drive/folders/1h9vQgtb7PviNVxH9oLyvAUUpph8BbP26
-2. Para ter acesso, **entre em contato com a equipe de Diagnóstico da TETO Pernambuco** e peça permissão para a pasta, informando o e-mail do Google que você usa.
+2. Para ter acesso, **entre em contato com a equipe de Diagnóstico do TETO em Pernambuco** e peça permissão para a pasta, informando o e-mail do Google que você usa.
 3. Com o acesso liberado, abra a pasta e baixe a versão mais atual da planilha em **.xlsx**.
 
 ### Parte 2 – Criar a conta no GitHub (só na primeira vez)
@@ -82,20 +82,18 @@ Pronto: o pull request foi enviado. Avise o responsável e aguarde a revisão. S
 Aceitar o pull request guarda a planilha no repositório, mas **não atualiza a página publicada**. A página é um arquivo gerado a partir da planilha.
 1. Revise o pull request: baixe a planilha em **Files changed** e confirme que não há telefones nem nomes de representantes.
 2. Clique em **Merge pull request → Confirm merge**.
-3. Atualize a cópia local da branch principal com a planilha aprovada (`git pull origin main`).
-4. Gere o painel de novo (seção 2 abaixo) e substitua o **`index.html` da raiz** do repositório (**Add file → Upload files**), na branch `main`.
-5. Espere 1 a 2 minutos e abra o painel com Ctrl+Shift+R para conferir.
+3. Gere o painel de novo (seção 2 abaixo) e substitua o **`index.html` da raiz** do repositório (**Add file → Upload files**), na branch `main`.
+4. Espere 1 a 2 minutos e abra o painel com Ctrl+Shift+R para conferir.
 
 ### Problemas comuns
 | Problema | O que fazer |
 |---|---|
-| Não tenho acesso à pasta do Drive | Peça à equipe de Diagnóstico da TETO Pernambuco, usando o mesmo e-mail com que você abre o Drive. |
+| Não tenho acesso à pasta do Drive | Peça à equipe de Diagnóstico do TETO em Pernambuco, usando o mesmo e-mail com que você abre o Drive. |
 | Não encontro o botão **Fork** | Entre no GitHub primeiro. Sem login, o botão não aparece. |
 | O painel não mostrou os dados novos | O pull request ainda não foi aceito, ou o `index.html` ainda não foi regenerado (Parte 5). |
 | O painel ficou vazio depois da atualização | Alguma aba ou coluna teve o nome alterado. Compare com a Parte 3. |
 | O pull request mostra muitos arquivos | A sua cópia estava desatualizada. Faça **Sync fork → Update branch** e envie de novo. |
 | O upload falha ou fica parado | O navegador aceita arquivos de até 25 MB. Tente outro navegador. |
-| O mapa do Google mostra erro | Confira se a Maps JavaScript API e o faturamento estão ativos e se a chave permite o domínio do GitHub Pages. Ao abrir o HTML como arquivo local (`file://`), o painel usa OpenStreetMap. |
 | Apareceu um erro de DNS ou de domínio na página | Não preencha "Custom domain" em Settings → Pages. Avise o responsável. |
 | Enviei telefones por engano | Avise o responsável imediatamente. Fechar o pull request não apaga o arquivo do histórico, e pode ser necessário remover o fork e pedir suporte ao GitHub. |
 
@@ -103,47 +101,23 @@ Aceitar o pull request guarda a planilha no repositório, mas **não atualiza a 
 
 ## 2. Para quem mantém o projeto
 
-O painel é um único `index.html` gerado pelo script `conf/gerar_estatico.py` a partir da planilha. O GitHub Pages publica o `index.html` da **raiz** do repositório. O gráfico de comunidades por município permite selecionar uma cidade ou clicar em uma barra para filtrar o painel e o mapa.
+O painel é um único `index.html` gerado pelo script `conf/gerar_estatico.py` a partir da planilha. O script embute a versão leve do logo oficial: mantenha **`logo-teto-web.jpg` na mesma pasta do script** (`conf/`). Sem esse arquivo, o painel é gerado sem logo. O GitHub Pages publica o `index.html` da **raiz** do repositório.
 
-### Gerar o painel no PowerShell
-
-Execute os comandos a partir da raiz do projeto. Se o ambiente virtual ainda não existir, crie-o:
+Coloque a planilha na pasta `conf` e execute no PowerShell, a partir da raiz do projeto:
 
 ```powershell
-if (-not (Test-Path .\.venv\Scripts\python.exe)) {
-    py -3.10 -m venv .venv
-}
+py -3.10 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install pandas openpyxl
 Set-Location .\conf
+..\.venv\Scripts\python.exe .\gerar_estatico.py .\MATRIZ_EXPANSAO_PRONTA_LOOKER.xlsx --chave SUA_CHAVE_GOOGLE
 ```
 
-Sem chave, o mapa usa OpenStreetMap:
-
-```powershell
-..\.venv\Scripts\python.exe .\gerar_estatico.py .\MATRIZ_EXPANSAO_PRONTA_LOOKER.xlsx
-```
-
-Para usar o Google Maps no site HTTPS do GitHub Pages, restrinja primeiro a chave no Google Cloud e gere o HTML com ela:
-
-```powershell
-$env:GOOGLE_MAPS_API_KEY = Read-Host "Cole a chave da API do Google Maps"
-..\.venv\Scripts\python.exe .\gerar_estatico.py .\MATRIZ_EXPANSAO_PRONTA_LOOKER.xlsx --chave $env:GOOGLE_MAPS_API_KEY
-Remove-Item Env:\GOOGLE_MAPS_API_KEY
-```
-
-O script cria `conf/index.html`. Copie-o para a raiz para atualizar o site:
-
-```powershell
-Copy-Item .\index.html ..\index.html -Force
-Set-Location ..
-```
-
-- Mesmo com `--chave`, a cópia aberta diretamente como arquivo local (`file://`) usa OpenStreetMap. O Google Maps é carregado quando a página é servida por HTTP/HTTPS.
-- A chave do Google fica **visível no HTML** (é assim que a API funciona). Restrinja-a ao site `https://carolaraujo.github.io/teto-dashboard/*` e à Maps JavaScript API, com limite diário e alerta de orçamento. Nunca publique uma chave sem restrições; se ela for exposta, revogue-a e crie outra.
+- O comando gera `conf/index.html`. Copie esse arquivo para a raiz do repositório, substituindo o `index.html` atual.
+- Sem `--chave`, o mapa usa OpenStreetMap. Com a chave, usa o Google Maps.
+- A chave do Google fica **visível no HTML** (é assim que a API funciona). Use uma chave restrita ao site `https://carolaraujo.github.io/*` e à Maps JavaScript API, com limite diário e alerta de orçamento. Nunca envie ao repositório uma chave sem restrição.
 - A planilha enviada por pull request deve ser a versão **sem contatos** (Parte 3). A planilha completa fica só no Drive da equipe.
 - Não preencha "Custom domain" em Settings → Pages.
-- Depois de conferir os arquivos, publique o `index.html` atualizado na branch `main`.
 
 ## 3. Documentação técnica
 
-Regras de limpeza dos dados, estrutura do painel, configuração do Google Maps e do GitHub Pages, problemas já encontrados e receitas para alterar o código: veja [`DOCUMENTACAO.md`](./conf/docs/DOCUMENTACAO.md).
+Regras de limpeza dos dados, estrutura do painel, configuração do Google Maps e do GitHub Pages, problemas já encontrados e receitas para alterar o código: veja [`DOCUMENTACAO.md`](DOCUMENTACAO.md).
